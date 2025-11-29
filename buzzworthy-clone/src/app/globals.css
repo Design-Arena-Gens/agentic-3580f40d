@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+:root {
+  --background: #040312;
+  --foreground: #f5f6ff;
+  --accent: #f97316;
+  --accent-soft: #38bdf8;
+  --gridline: rgba(255, 255, 255, 0.08);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-muted: #a1a1aa;
+  --font-sans: var(--font-sans-primary);
+  --font-mono: var(--font-mono-primary);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at top center, rgba(99, 102, 241, 0.18), transparent 55%),
+      radial-gradient(circle at bottom center, rgba(244, 63, 94, 0.14), transparent 45%),
+      #040312;
+    color: var(--foreground);
+    font-family: var(--font-sans-primary), system-ui, sans-serif;
+    letter-spacing: -0.01em;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: linear-gradient(90deg, var(--gridline) 1px, transparent 1px),
+      linear-gradient(0deg, var(--gridline) 1px, transparent 1px);
+    background-size: 140px 140px;
+    opacity: 0.18;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  ::selection {
+    background: rgba(249, 115, 22, 0.35);
+    color: #fff;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes wordSlide {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  35% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-20%);
+    opacity: 0;
+  }
+}
+
+@layer utilities {
+  .word-rotate {
+    position: relative;
+    display: inline-flex;
+    height: 2.5rem;
+    overflow: hidden;
+    align-items: center;
+  }
+
+  .word-rotate span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1.5rem;
+    height: 100%;
+    border-radius: 9999px;
+    background: rgba(99, 102, 241, 0.18);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    animation: wordSlide 2.4s ease-in-out forwards;
+    text-transform: uppercase;
+    letter-spacing: 0.35em;
+    font-size: 0.65rem;
+  }
+
+  .glow-ring {
+    position: relative;
+    border-radius: 32px;
+    overflow: hidden;
+  }
+
+  .glow-ring::before {
+    content: "";
+    position: absolute;
+    inset: -200px;
+    background: conic-gradient(from 0deg, rgba(249, 115, 22, 0.35), transparent, rgba(59, 130, 246, 0.3), transparent 75%);
+    animation: spin 12s linear infinite;
+    z-index: 0;
+  }
+
+  .glow-ring::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    background: rgba(10, 12, 26, 0.95);
+    border-radius: 30px;
+    z-index: 1;
+    backdrop-filter: blur(12px);
+  }
+
+  .glow-ring > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.75rem;
+  }
+
+  .section-shell {
+    position: relative;
+    border-radius: 28px;
+    padding: clamp(2rem, 3.6vw, 3.5rem);
+    background: linear-gradient(160deg, rgba(15, 23, 42, 0.76) 0%, rgba(7, 9, 20, 0.82) 62%, rgba(15, 23, 42, 0.66) 100%);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    box-shadow: 0 18px 70px rgba(15, 23, 42, 0.45);
+  }
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
